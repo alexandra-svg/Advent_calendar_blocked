@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Advent Calendar 2025</title>
+<style>
+:root{
+  --bg1:#2b0704;
+  --bg2:#f6efe5;
+  --ginger1:#c67b48;
+  --ginger2:#9b4a2b;
+  --icing:#fffaf6;
+  --accent:#ffd36b;
+  --window-shadow: 0 8px 22px rgba(0,0,0,0.38);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background: linear-gradient(180deg,var(--bg1) 0%, #4a1208 40%, #f6efe5 100%);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#2e170f;
+  display:flex;
+  justify-content:center;
+  padding:36px 18px 80px;
+  overflow-x:hidden;
+}
+header{
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1000;
+  text-align:center;
+}
+header h1{
+  margin:0;
+  font-family: "Pacifico", cursive;
+  font-size:30px;
+  color:var(--icing);
+  text-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+header p{
+  margin:6px 0 0;
+  color: rgba(255,255,255,0.85);
+  font-size:13px;
+}
+.wrap{
+  width: min(980px,94vw);
+  max-width:980px;
+  margin-top:70px;
+}
+.roof {
+  width:100%;
+  height:140px;
+  background: linear-gradient(180deg,#7a3618,#4e1b0b);
+  border-radius: 20px 20px 10px 10px;
+  position: relative;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+  margin-bottom: -40px;
+}
+.chimney {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+  background: linear-gradient(180deg,#5a2b1a,#3d1b0d);
+  top: -40px;
+  right: 120px;
+  border-radius: 6px;
+  transform: rotate(-5deg);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+  z-index: 20;
+}
+.smoke {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0));
+  filter: blur(4px);
+  animation: puff 4s linear infinite;
+  top: -20px;
+  right: 10px;
+  opacity:0.8;
+  z-index: 25;
+}
+@keyframes puff{
+  0%{ transform: translateY(0) scale(0.8); opacity:0.6; }
+  50%{ transform: translateY(-40px) scale(1.2); opacity:0.4; }
+  100%{ transform: translateY(-80px) scale(1.6); opacity:0; }
+}
+.house {
+  background: linear-gradient(180deg,var(--ginger1), var(--ginger2));
+  border: 8px solid #7a3f24;
+  border-radius: 18px;
+  padding: 36px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55), inset 0 6px 16px rgba(255,255,255,0.03);
+  position:relative;
+  overflow: visible;
+}
+.grid {
+  display:grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  align-items:start;
+  position:relative;
+  z-index:30;
+}
+.window {
+  position: relative;
+  background: #d9935a;
+  border-radius: 12px;
+  border: 4px solid #fff;
+  height: 80px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:24px;
+  color:white;
+  cursor:pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  user-select:none;
+}
+.window::before {
+  content:"";
+  position:absolute;
+  top:-4px; left:0; right:0;
+  height:12px;
+  background: repeating-linear-gradient(
+    45deg,
+    white 0 8px,
+    transparent 8px 16px
+  );
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+.window::after {
+  content:"";
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:16px;
+  height:16px;
+  background: #ff4d4d;
+  border-radius:50%;
+  border:2px solid white;
+}
+.window.big { height:124px; font-size:26px; border-radius:14px; }
+.window.locked{ filter: brightness(.85) saturate(.8); opacity:0.5; cursor:default; transform:none !important; box-shadow: 0 6px 12px rgba(0,0,0,0.35); }
+.window.unlocked{ cursor:pointer; }
+.window.unlocked:hover{
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 14px 50px rgba(255,215,120,0.95);
+  filter: brightness(1.25);
+}
+.overlay {
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10000;
+}
+.modal-content {
+  background: #fffaf2;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  display:flex;
+  flex-direction: column;
+  gap:12px;
+}
+.modal-header { font-weight:700; font-size:18px; color:#7a3b25; }
+.modal-prompt { font-style: italic; color:#5a2b18; }
+.modal-textarea {
+  width:100%; height:160px; padding:12px; border-radius:8px; border:1px solid #e0d0c0;
+  resize:vertical; background:#fffef7; color:#3a2316;
+}
+.snow-container { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
+.snowflake {
+  position: absolute; top:-10px; width:8px; height:8px; background:white;
+  border-radius:50%; opacity:0.9; filter: drop-shadow(0 0 4px #fff); animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-10px) translateX(0); opacity:0.8; }
+  100% { transform: translateY(110vh) translateX(30px); opacity:0.3; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Advent Calendar</h1>
+  <p>Deschide câte o fereastră pe zi✨</p>
+</header>
+
+<div class="wrap">
+  <div class="roof">
+    <div class="chimney"></div>
+    <div class="smoke" style="animation-delay:0s;"></div>
+    <div class="smoke" style="animation-delay:1s; left:10px; opacity:0.6;"></div>
+  </div>
+
+  <div class="house">
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<div class="snow-container"></div>
+
+<script>
+const largeIndexes = [2,5,9,13,18,23];
+const prompts = {
+  1:"✍️ Scrie o pagina de jurnal, cum faceai cand erai mica",
+  2:"🎨💛 Desenează 3 lucruri/activități care te fac fericită",
+  3:"💃🎥 Învață coregrafia ta preferată, filmează și scrie cum te-ai simțit",
+  4:"☕ Fă-ți un ceai/cafea și stai 15 minute afară fără telefon",
+  5:"✍️✨ Scrie 6 lucruri care ți-au făcut ziua mai bună",
+  6:"🏃‍♀️👟 Ieși la alergat",
+  7:"😬➡️💪 Scrie 3 lucruri care te sperie. Azi fă unul sau un pas spre el",
+  8:"✉️🗓️ Scrie-ți o scrisoare, pune data și citește-o anul viitor",
+  9:"🎲💫 Fă ceva spontan azi",
+  10:"✍️ Continuă jurnalul cu a doua pagină",
+  11:"🤤🍽️ Scrie de ce ai poftă maxim azi. Mergi și fă/ia mâncarea aia",
+  12:"🛁🕯️ Azi ai grijă de corpul tău: baie, lumânări, muzică, relaxare totală",
+  13:"🤍✨ Încearcă ceva nou",
+  14:"💛✨ Scrie 5 lucruri pe care le apreciezi la personalitatea ta",
+  15:"🌠📜 Scrie o dorință pentru 2026 și ascunde biletul undeva",
+  16:"💋🪞 Scrie 4 lucruri care îți plac la tine fizic",
+  17:"🌟💖 Scrie 5 lucruri pentru care ești mândră de tine",
+  18:"📜 Citeste cel putin 3 capitole din ce carte vrei",
+  19:"🎬 Ne uitam impreuna la un documentar. You choose",
+  20:"🍬🎯 Alege o boabă de jelly și fă provocarea ei:\n• ✨ rosu - scrie un gând pozitiv de azi\n• 📸 galben - fă o poză cu ceva ce-ți place\n• 💡 verde - scrie un lucru care te inspiră + fă-l posibil luna asta",
+  21:"🌼🙏 Scrie 4 lucruri pentru care ești recunoscătoare",
+  22:"🔥📝 Scrie 3 lucruri pe care vrei să le lași în urmă anul acesta și scapă de bilețel (arde/rupe)",
+  23:"🏋️‍♀️⛸️ Fă o activitate sportivă: alergat, yoga, pilates sau patinaj",
+  24:"🌙💬 Scrie 3 lucruri pe care le-ai învățat despre tine luna asta"
+};
+
+// 🔒 Sistem de blocare – doar în luna DECEMBRIE
+const now = new Date();
+const today = now.getDate();
+const month = now.getMonth(); // 11 = decembrie
+
+const grid=document.getElementById('grid');
+let activeOpen=null;
+const bell=new Audio('https://www.soundjay.com/button/sounds/button-16.mp3');
+
+function storageKey(day){return 'advent-journal-day-'+day;}
+
+for(let i=1;i<=24;i++){
+  const w=document.createElement('div');
+  w.classList.add('window');
+  if(largeIndexes.includes(i)) w.classList.add('big');
+  w.dataset.day=i;
+  w.textContent=i;
+
+  // ✔ Căsuțele se deschid numai în decembrie, în ziua corectă
+  if(month === 11 && today >= i){
+    w.classList.add('unlocked');
+    w.addEventListener('click',()=>openDay(i));
+  } else {
+    w.classList.add('locked');
+  }
+
+  grid.appendChild(w);
+}
+
+function openDay(day){
+  bell.play();
+  if(activeOpen) closeOpen();
+  const overlay=document.createElement('div');
+  overlay.className='overlay';
+  overlay.addEventListener('click',e=>{if(e.target===overlay) closeOpen();});
+  const modal=document.createElement('div');
+  modal.className='modal-content';
+  modal.innerHTML=`
+    <div class="modal-header">Ziua ${day}</div>
+    <div class="modal-prompt">${prompts[day].replace(/\n/g,'<br>')}</div>
+    <textarea id="ta-${day}" class="modal-textarea" placeholder="Scrie aici..."></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button onclick="saveDay(${day})">Salvează</button>
+      <button onclick="resetDay(${day})">Reset zi</button>
+      <button onclick="closeOpen()">Închide</button>
+    </div>
+  `;
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+  const ta=document.getElementById('ta-'+day);
+  ta.value=localStorage.getItem(storageKey(day))||'';
+  let timer=null;
+  ta.addEventListener('input',()=>{if(timer) clearTimeout(timer); timer=setTimeout(()=>localStorage.setItem(storageKey(day),ta.value),600);});
+  activeOpen={day,overlay};
+}
+
+function closeOpen(){if(activeOpen){activeOpen.overlay.remove();activeOpen=null;}}
+function saveDay(day){const ta=document.getElementById('ta-'+day); if(!ta) return; localStorage.setItem(storageKey(day),ta.value); alert('Salvat pentru ziua '+day+' ✅');}
+function resetDay(day){if(!confirm('Ștergi conținutul pentru ziua '+day+'?')) return; localStorage.removeItem(storageKey(day)); const ta=document.getElementById('ta-'+day); if(ta) ta.value=prompts[day]||''; alert('Resetat.');}
+
+function createSnow(count=50){
+  const container=document.querySelector('.snow-container');
+  for(let i=0;i<count;i++){
+    const flake=document.createElement('div');
+    flake.className='snowflake';
+    flake.style.left=Math.random()*100+'vw';
+    flake.style.animationDuration=(4+Math.random()*6)+'s';
+    flake.style.animationDelay=Math.random()*4+'s';
+    container.appendChild(flake);
+  }
+}
+createSnow();
+</script>
+
+</body>
+</html>
